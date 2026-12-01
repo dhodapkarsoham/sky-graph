@@ -13,6 +13,21 @@ relate query "MATCH (s:Star {name: 'Vega'})-[:IN]->(c) RETURN c.name" --database
 Needs Python 3.9+ and the Relate CLI v1.3.0 (`curl -sSfL https://relatedb.ai/install.sh | bash`),
 which is used to checkpoint the bundle. Data licenses: see [ATTRIBUTION.md](ATTRIBUTION.md).
 
+## Query it with an agent
+
+[SKY.md](SKY.md) is a one-page guide to the graph for agents: every label,
+relationship and property with units, the pitfalls, and five example questions
+with their Cypher. Serve the graph read-only over MCP and hand your agent SKY.md:
+
+```bash
+relate serve --database "$PWD/sky.rl" --mcp stdio --read-only   # tools: get_schema, read_cypher
+claude mcp add sky -- relate serve --database "$PWD/sky.rl" --mcp stdio --read-only
+```
+
+In testing, Claude answered all three verification questions correctly with
+SKY.md and got one wrong without it. The blog serves an identical copy at
+`assets/sky-graph/SKY.md`, so update both together.
+
 ## Pipeline
 
 | Step | Script | Output |
